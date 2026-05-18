@@ -1,17 +1,16 @@
-# G-TRACE Local Builder
+# G-TRACE KGFM
 
 Privacy-preserving local knowledge graph construction for gastric cancer
 cascade lesion studies, with a lightweight KGFM-inspired scoring module for
 human-in-the-loop review prioritization.
 
 This repository is intended for manuscript review and reuse of the local
-builder prototype. It contains:
+KGFM prototype. It contains:
 
-- offline CLI source code under `local_builder/src/gtrace_local_builder/`
-- demo inputs under `local_builder/examples/`
-- model cards and selected lightweight checkpoints under `local_builder/models/`
-- PDF-ready manuscript schematics under `local_builder/figures/`
-- tests under `local_builder/tests/`
+- offline CLI source code under `KGFM/src/gtrace_kgfm/`
+- demo inputs under `KGFM/examples/`
+- model cards and selected lightweight checkpoints under `KGFM/models/`
+- tests under `KGFM/tests/`
 
 ## Model Scope
 
@@ -21,10 +20,10 @@ biological facts.
 
 Recommended artifacts:
 
-- `local_builder/models/gtrace_domain_kgfm_v0_3_inductive.pt`
-- `local_builder/models/gtrace_domain_kgfm_v0_3_inductive_eval.json`
-- `local_builder/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_strict_relation_trial.pt`
-- `local_builder/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_strict_relation_trial_eval.json`
+- `KGFM/models/gtrace_domain_kgfm_v0_3_inductive.pt`
+- `KGFM/models/gtrace_domain_kgfm_v0_3_inductive_eval.json`
+- `KGFM/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_strict_relation_trial.pt`
+- `KGFM/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_strict_relation_trial_eval.json`
 
 The real public KG pretraining trial used TRRUST and Reactome with G-TRACE Gene
 ID alignment. It is reported as a prototype integration result, not as a
@@ -35,40 +34,24 @@ validated strong-transfer foundation model.
 Install from the repository root:
 
 ```bash
-python3 -m pip install -e local_builder
+python3 -m pip install -e KGFM
 ```
 
-Run the local builder from a full G-TRACE checkout that contains
+Run the G-TRACE KGFM from a full G-TRACE checkout that contains
 `data/release/`, or pass `--repo-root /path/to/G-TRACE` when using this package
 outside the main G-TRACE repository.
 
 ```bash
-gtrace-local init demo --example demo
-gtrace-local validate demo
-gtrace-local normalize demo --repo-root /path/to/G-TRACE
-gtrace-local candidates demo
-gtrace-local score demo --backend neural
-gtrace-local export demo
+gtrace-kgfm init demo --example demo
+gtrace-kgfm validate demo
+gtrace-kgfm normalize demo --repo-root /path/to/G-TRACE
+gtrace-kgfm candidates demo
+gtrace-kgfm score demo --backend neural
+gtrace-kgfm export demo
 ```
 
 If PyTorch or a neural checkpoint is unavailable, the CLI can fall back to the
 deterministic explainable scorer.
-
-## Figures
-
-PDF schematics are available in `local_builder/figures/`:
-
-- `fig1_gtrace_overview.pdf`
-- `fig2_local_builder_workflow.pdf`
-- `fig3_kgfm_light_architecture.pdf`
-- `figS1_training_evaluation_design.pdf`
-- `figS2_local_outputs_structure.pdf`
-
-Regenerate them with:
-
-```bash
-MPLCONFIGDIR=/tmp/matplotlib-gtrace python3 local_builder/scripts/make_article_figures.py
-```
 
 ## Privacy
 

@@ -6,24 +6,24 @@ __pycache__/
 .venv/
 
 # Local environments and generated private projects.
-local_builder/.venv/
-local_builder/projects/*
-!local_builder/projects/.gitignore
+KGFM/.venv/
+KGFM/projects/*
+!KGFM/projects/.gitignore
 
 # Rebuildable training/pretraining artifacts.
-local_builder/training_data/
-local_builder/pretraining_data/
+KGFM/training_data/
+KGFM/pretraining_data/
 
 # Ignore ad-hoc checkpoints by default. The selected publication artifacts are
 # committed explicitly.
-local_builder/models/*.pt
-!local_builder/models/gtrace_domain_kgfm_v0_3_inductive.pt
-!local_builder/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_strict_relation_trial.pt
+KGFM/models/*.pt
+!KGFM/models/gtrace_domain_kgfm_v0_3_inductive.pt
+!KGFM/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_strict_relation_trial.pt
 
-local_builder/models/*_metrics.json
-!local_builder/models/gtrace_domain_kgfm_v0_3_inductive_metrics.json
-!local_builder/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_strict_relation_trial_metrics.json
+KGFM/models/*_metrics.json
+!KGFM/models/gtrace_domain_kgfm_v0_3_inductive_metrics.json
+!KGFM/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_strict_relation_trial_metrics.json
 
-local_builder/models/*_eval.json
-!local_builder/models/gtrace_domain_kgfm_v0_3_inductive_eval.json
-!local_builder/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_strict_relation_trial_eval.json
+KGFM/models/*_eval.json
+!KGFM/models/gtrace_domain_kgfm_v0_3_inductive_eval.json
+!KGFM/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_strict_relation_trial_eval.json
