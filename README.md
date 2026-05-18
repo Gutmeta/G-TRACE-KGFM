@@ -72,6 +72,7 @@ MPLCONFIGDIR=/tmp/matplotlib-gtrace python3 local_builder/scripts/make_article_f
 
 ## Privacy
 
-Private data stays under `local_builder/projects/<project>/`. The local builder
-does not upload private data and does not modify the public G-TRACE release or
-web service.
+The workflow is designed for user-controlled local execution. User-provided
+tables are processed in a project workspace selected by the user, while the
+public G-TRACE schema and prior graph are used as reference knowledge for
+normalization, context construction, and review-priority scoring.

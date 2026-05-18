@@ -3,29 +3,31 @@ from __future__ import annotations
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
+from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
 
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "figures"
 
 COLORS = {
-    "blue": "#3B82F6",
-    "green": "#22A06B",
-    "red": "#EF4444",
-    "purple": "#8B5CF6",
-    "orange": "#F59E0B",
-    "gray": "#64748B",
-    "light_blue": "#DBEAFE",
-    "light_green": "#DCFCE7",
-    "light_red": "#FEE2E2",
-    "light_purple": "#EDE9FE",
-    "light_orange": "#FEF3C7",
-    "light_gray": "#F1F5F9",
+    "ink": "#0F172A",
+    "muted": "#475569",
+    "line": "#CBD5E1",
+    "blue": "#2563EB",
+    "blue_bg": "#DBEAFE",
+    "green": "#15803D",
+    "green_bg": "#DCFCE7",
+    "red": "#DC2626",
+    "red_bg": "#FEE2E2",
+    "purple": "#7C3AED",
+    "purple_bg": "#EDE9FE",
+    "orange": "#D97706",
+    "orange_bg": "#FEF3C7",
+    "slate_bg": "#F8FAFC",
 }
 
 
-def setup(width: float = 13.5, height: float = 7.6):
+def setup(width: float = 14.5, height: float = 8.2):
     fig, ax = plt.subplots(figsize=(width, height))
     ax.set_xlim(0, 1)
     ax.set_ylim(0, 1)
@@ -33,48 +35,72 @@ def setup(width: float = 13.5, height: float = 7.6):
     return fig, ax
 
 
-def box(ax, x, y, w, h, text, fc, ec=None, fs=10, weight="regular", radius=0.018):
+def text(ax, x, y, value, fs=10, weight="regular", color=None, ha="center"):
+    ax.text(
+        x,
+        y,
+        value,
+        ha=ha,
+        va="center",
+        fontsize=fs,
+        weight=weight,
+        color=color or COLORS["ink"],
+        linespacing=1.25,
+        family="DejaVu Sans",
+    )
+
+
+def box(ax, x, y, w, h, value, fc, ec, fs=9.5, weight="regular", lw=1.2):
     patch = FancyBboxPatch(
         (x, y),
         w,
         h,
-        boxstyle=f"round,pad=0.012,rounding_size={radius}",
-        linewidth=1.2,
-        edgecolor=ec or COLORS["gray"],
+        boxstyle="round,pad=0.012,rounding_size=0.012",
         facecolor=fc,
+        edgecolor=ec,
+        linewidth=lw,
     )
     ax.add_patch(patch)
-    ax.text(
-        x + w / 2,
-        y + h / 2,
-        text,
-        ha="center",
-        va="center",
-        fontsize=fs,
-        weight=weight,
-        color="#0F172A",
-        linespacing=1.2,
-    )
+    text(ax, x + w / 2, y + h / 2, value, fs=fs, weight=weight)
     return patch
 
 
-def label(ax, x, y, text, fs=10, weight="regular", color="#0F172A", ha="center"):
-    ax.text(x, y, text, ha=ha, va="center", fontsize=fs, weight=weight, color=color, linespacing=1.2)
+def module_box(ax, x, y, w, h, heading, body, fc, ec, head_fs=9.2, body_fs=7.7, lw=1.2):
+    patch = FancyBboxPatch(
+        (x, y),
+        w,
+        h,
+        boxstyle="round,pad=0.012,rounding_size=0.012",
+        facecolor=fc,
+        edgecolor=ec,
+        linewidth=lw,
+    )
+    ax.add_patch(patch)
+    text(ax, x + w / 2, y + h * 0.68, heading, fs=head_fs, weight="bold")
+    text(ax, x + w / 2, y + h * 0.34, body, fs=body_fs, color=COLORS["muted"])
+    return patch
 
 
-def arrow(ax, x1, y1, x2, y2, color="#475569", lw=1.4, style="-|>"):
-    arr = FancyArrowPatch(
+def arrow(ax, x1, y1, x2, y2, color=None, lw=1.35, rad=0.0):
+    patch = FancyArrowPatch(
         (x1, y1),
         (x2, y2),
-        arrowstyle=style,
+        arrowstyle="-|>",
         mutation_scale=13,
         linewidth=lw,
-        color=color,
-        shrinkA=4,
-        shrinkB=4,
+        color=color or COLORS["muted"],
+        shrinkA=5,
+        shrinkB=5,
+        connectionstyle=f"arc3,rad={rad}",
     )
-    ax.add_patch(arr)
-    return arr
+    ax.add_patch(patch)
+    return patch
+
+
+def title(ax, value, subtitle=None):
+    text(ax, 0.5, 0.955, value, fs=17.5, weight="bold")
+    if subtitle:
+        text(ax, 0.5, 0.915, subtitle, fs=10.5, color=COLORS["muted"])
 
 
 def save(fig, name):
@@ -87,149 +113,166 @@ def save(fig, name):
 
 def figure_overview():
     fig, ax = setup()
-    label(ax, 0.5, 0.95, "G-TRACE: Gastric Cancer Cascade Knowledge Graph and Local Builder", fs=17, weight="bold")
+    title(
+        ax,
+        "G-TRACE KGFM and Local Builder",
+        "A gastric cancer cascade knowledge graph resource with local, review-oriented graph expansion",
+    )
 
-    box(ax, 0.04, 0.67, 0.18, 0.14, "Public literature\nand curated evidence", COLORS["light_gray"], COLORS["gray"], 10, "bold")
-    box(ax, 0.28, 0.61, 0.25, 0.25, "G-TRACE gastric cascade\nknowledge graph", "#FFFFFF", COLORS["blue"], 12, "bold")
-    box(ax, 0.60, 0.67, 0.15, 0.14, "Shared schema\nand dictionaries", COLORS["light_purple"], COLORS["purple"], 10, "bold")
-    box(ax, 0.80, 0.67, 0.16, 0.14, "Private local\ndata", COLORS["light_orange"], COLORS["orange"], 10, "bold")
-    box(ax, 0.80, 0.22, 0.16, 0.15, "Local Builder\noutputs", COLORS["light_green"], COLORS["green"], 10, "bold")
-
-    arrow(ax, 0.22, 0.74, 0.28, 0.74)
-    arrow(ax, 0.53, 0.74, 0.60, 0.74)
-    arrow(ax, 0.75, 0.74, 0.80, 0.74)
-    arrow(ax, 0.88, 0.67, 0.88, 0.37)
-
-    nodes = [
-        (0.34, 0.78, "Gene", COLORS["light_blue"], COLORS["blue"]),
-        (0.47, 0.77, "Cell", COLORS["light_green"], COLORS["green"]),
-        (0.34, 0.66, "Disease\nStage", COLORS["light_red"], COLORS["red"]),
-        (0.47, 0.65, "Pathway", COLORS["light_purple"], COLORS["purple"]),
-        (0.405, 0.715, "Evidence\nPublication\nDataset", COLORS["light_gray"], COLORS["gray"]),
+    y = 0.61
+    xs = [0.06, 0.26, 0.47, 0.68]
+    labels = [
+        ("Curated evidence", "Literature\nDatasets\nEvidence tables", COLORS["slate_bg"], COLORS["muted"]),
+        ("G-TRACE KG", "Gene\nCell\nDisease stage\nPathway", COLORS["blue_bg"], COLORS["blue"]),
+        ("Shared standards", "Schema\nDictionaries\nRelation types", COLORS["purple_bg"], COLORS["purple"]),
+        ("Local extension", "Private tables\nCandidate edges\nReview outputs", COLORS["orange_bg"], COLORS["orange"]),
     ]
-    for x, y, t, fc, ec in nodes:
-        box(ax, x - 0.05, y - 0.035, 0.10, 0.07, t, fc, ec, 8.5)
-    for i, (x1, y1, *_rest) in enumerate(nodes):
-        for x2, y2, *_ in nodes[i + 1 :]:
-            arrow(ax, x1, y1, x2, y2, color="#CBD5E1", lw=0.8, style="-")
+    for i, (heading, body, fc, ec) in enumerate(labels):
+        x = xs[i]
+        module_box(ax, x, y, 0.16, 0.18, heading, body, fc, ec, head_fs=9.5, body_fs=7.8)
+        if i:
+            arrow(ax, xs[i - 1] + 0.16, y + 0.09, x, y + 0.09)
 
-    box(ax, 0.07, 0.23, 0.12, 0.08, "No private\ndata uploaded", "#FFFFFF", COLORS["orange"], 9, "bold")
-    arrow(ax, 0.80, 0.30, 0.19, 0.27, color=COLORS["orange"], lw=1.2, style="-")
+    box(ax, 0.16, 0.24, 0.18, 0.12, "Prior graph\nread-only reference", COLORS["blue_bg"], COLORS["blue"], 9.5, "bold")
+    box(ax, 0.42, 0.24, 0.18, 0.12, "KGFM-light\nreview scoring", COLORS["green_bg"], COLORS["green"], 9.5, "bold")
+    box(ax, 0.68, 0.24, 0.18, 0.12, "Local KG release\nTSV | Neo4j | GraphML", COLORS["green_bg"], COLORS["green"], 9.5, "bold")
+    arrow(ax, 0.25, 0.61, 0.25, 0.36, COLORS["blue"], rad=0.05)
+    arrow(ax, 0.76, 0.61, 0.51, 0.36, COLORS["orange"], rad=-0.15)
+    arrow(ax, 0.34, 0.30, 0.42, 0.30, COLORS["green"])
+    arrow(ax, 0.60, 0.30, 0.68, 0.30, COLORS["green"])
 
-    steps = [
-        (0.26, "Private TSV\ninputs"),
-        (0.40, "Normalize"),
-        (0.54, "Candidate\nedges"),
-        (0.68, "KGFM-light\nscore"),
-        (0.82, "Review queue\nlocal release"),
-    ]
-    for x, t in steps:
-        box(ax, x - 0.055, 0.40, 0.11, 0.075, t, "#FFFFFF", COLORS["green"], 8.5)
-    for (x1, _), (x2, _) in zip(steps, steps[1:]):
-        arrow(ax, x1 + 0.055, 0.437, x2 - 0.055, 0.437, color=COLORS["green"], lw=1.2)
-    arrow(ax, 0.675, 0.67, 0.675, 0.475, color=COLORS["purple"])
+    text(ax, 0.5, 0.12, "Model scores are used to prioritize curator review, not to automatically assert biological facts.", fs=10.5, weight="bold", color=COLORS["muted"])
     save(fig, "fig1_gtrace_overview.pdf")
 
 
 def figure_local_builder():
     fig, ax = setup()
-    label(ax, 0.5, 0.95, "Privacy-preserving local knowledge graph construction", fs=17, weight="bold")
-    box(ax, 0.03, 0.14, 0.94, 0.70, "Runs locally on the user's machine", "#FFFFFF", COLORS["orange"], 12, "bold", 0.012)
-    label(ax, 0.50, 0.79, "Private data remain local", fs=11, weight="bold", color=COLORS["orange"])
+    title(ax, "Privacy-preserving local knowledge graph construction")
 
-    box(ax, 0.07, 0.58, 0.14, 0.14, "Private user data\nGene.tsv\nCell.tsv\nEvidence.tsv\nCandidateEdge.tsv", COLORS["light_orange"], COLORS["orange"], 8.5)
-    box(ax, 0.24, 0.58, 0.14, 0.14, "Validation and\nnormalization\nG-TRACE schema\nentity mapping", COLORS["light_purple"], COLORS["purple"], 8.5)
-    box(ax, 0.41, 0.58, 0.14, 0.14, "Candidate graph\nconstruction\nGene-Cell\nPathway-Stage", COLORS["light_blue"], COLORS["blue"], 8.5)
-    box(ax, 0.58, 0.58, 0.14, 0.14, "KGFM-light\nscoring\nkgfm_score\nkgfm_rank", COLORS["light_green"], COLORS["green"], 8.5)
-    box(ax, 0.75, 0.58, 0.14, 0.14, "Human review\nqueue\napprove\nreject\nrevise", "#FFFFFF", COLORS["gray"], 8.5)
-    box(ax, 0.75, 0.28, 0.14, 0.14, "Local outputs\nlocal_release\nGraphML\nNeo4j import", COLORS["light_green"], COLORS["green"], 8.5)
-    for x in [0.21, 0.38, 0.55, 0.72]:
-        arrow(ax, x, 0.65, x + 0.03, 0.65)
-    arrow(ax, 0.82, 0.58, 0.82, 0.42)
+    box(ax, 0.04, 0.18, 0.92, 0.66, "", "#FFFFFF", COLORS["orange"], lw=1.4)
+    text(ax, 0.50, 0.815, "User-managed local workspace", fs=12.5, weight="bold", color=COLORS["orange"])
 
-    box(ax, 0.30, 0.30, 0.22, 0.10, "Read-only input:\nG-TRACE public prior graph and schema", COLORS["light_gray"], COLORS["gray"], 9.5, "bold")
-    arrow(ax, 0.41, 0.40, 0.31, 0.58, color=COLORS["gray"])
-    arrow(ax, 0.41, 0.40, 0.65, 0.58, color=COLORS["gray"])
+    steps = [
+        ("Private TSV inputs", "Gene\nCell\nDiseaseStage\nEvidence\nCandidateEdge", COLORS["orange_bg"], COLORS["orange"]),
+        ("Validate + normalize", "Schema checks\nEntity mapping\nEvidence fields", COLORS["purple_bg"], COLORS["purple"]),
+        ("Build candidates", "Typed edges\nLocal context\nSupport edges", COLORS["blue_bg"], COLORS["blue"]),
+        ("KGFM-light score", "kgfm_score\nkgfm_rank\nfeature summary", COLORS["green_bg"], COLORS["green"]),
+        ("Human review", "Approve\nReject\nRevise", COLORS["slate_bg"], COLORS["muted"]),
+        ("Local outputs", "review_queue\nlocal_release\nNeo4j\nGraphML", COLORS["green_bg"], COLORS["green"]),
+    ]
+    x0 = 0.07
+    w = 0.13
+    gap = 0.025
+    for i, (head, body, fc, ec) in enumerate(steps):
+        x = x0 + i * (w + gap)
+        module_box(ax, x, 0.52, w, 0.16, head, body, fc, ec, head_fs=8.0, body_fs=6.8)
+        if i:
+            arrow(ax, x - gap, 0.60, x, 0.60)
+
+    module_box(ax, 0.22, 0.30, 0.24, 0.11, "Public G-TRACE prior", "schema + dictionaries + graph", COLORS["blue_bg"], COLORS["blue"], head_fs=9.0, body_fs=7.4)
+    module_box(ax, 0.56, 0.30, 0.24, 0.11, "Privacy-preserving design", "no external service required for scoring", COLORS["orange_bg"], COLORS["orange"], head_fs=9.0, body_fs=7.4)
+    arrow(ax, 0.34, 0.41, 0.30, 0.52, COLORS["blue"])
+    arrow(ax, 0.34, 0.41, 0.61, 0.52, COLORS["blue"], rad=-0.08)
+    arrow(ax, 0.68, 0.41, 0.76, 0.52, COLORS["orange"])
+
+    text(ax, 0.50, 0.12, "Private inputs are processed in a local project workspace; exported graphs remain user-controlled.", fs=10.5, color=COLORS["muted"])
     save(fig, "fig2_local_builder_workflow.pdf")
 
 
 def figure_kgfm():
     fig, ax = setup()
-    label(ax, 0.5, 0.95, "KGFM-light scoring module for candidate edge prioritization", fs=17, weight="bold")
-    box(ax, 0.39, 0.66, 0.22, 0.10, "Candidate triple\n(head entity, relation, tail entity)", "#FFFFFF", COLORS["blue"], 10.5, "bold")
+    title(ax, "KGFM-light scoring module", "Lightweight KGFM-inspired candidate edge prioritization")
 
-    modules = [
-        (0.07, 0.73, "Relation graph\ncontext", COLORS["light_purple"], COLORS["purple"]),
-        (0.07, 0.47, "Local 3-hop\nsubgraph context", COLORS["light_blue"], COLORS["blue"]),
-        (0.76, 0.73, "Global support\n20 positive\n60 negative", COLORS["light_green"], COLORS["green"]),
-        (0.76, 0.47, "Evidence and\nconfidence\nfeatures", COLORS["light_orange"], COLORS["orange"]),
+    box(ax, 0.39, 0.62, 0.22, 0.10, "Candidate triple\nhead - relation - tail", "#FFFFFF", COLORS["blue"], 10.5, "bold")
+
+    streams = [
+        (0.08, 0.70, "Relation context", "Relation graph\nRelation text\nRelation vocabulary", COLORS["purple_bg"], COLORS["purple"]),
+        (0.08, 0.40, "Local context", "Head neighborhood\nTail neighborhood\nup to 3 hops", COLORS["blue_bg"], COLORS["blue"]),
+        (0.74, 0.70, "Support context", "Relation-specific\npositive support\nnegative support", COLORS["green_bg"], COLORS["green"]),
+        (0.74, 0.40, "Evidence features", "Source type\nEvidence confidence\nDisease and cell context", COLORS["orange_bg"], COLORS["orange"]),
     ]
-    for x, y, t, fc, ec in modules:
-        box(ax, x, y, 0.17, 0.13, t, fc, ec, 9.5, "bold")
-        arrow(ax, x + (0.17 if x < 0.5 else 0), y + 0.065, 0.50, 0.66 if y > 0.6 else 0.55, color=ec)
+    for x, y, head, body, fc, ec in streams:
+        module_box(ax, x, y, 0.18, 0.13, head, body, fc, ec, head_fs=8.7, body_fs=7.0)
+        arrow(ax, x + (0.18 if x < 0.5 else 0), y + 0.065, 0.50, 0.58 if y > 0.55 else 0.46, ec)
 
-    box(ax, 0.38, 0.44, 0.24, 0.10, "Attention fusion\nstructural + semantic + numeric", COLORS["light_gray"], COLORS["gray"], 10, "bold")
-    arrow(ax, 0.50, 0.66, 0.50, 0.54, color=COLORS["blue"])
-    box(ax, 0.40, 0.28, 0.20, 0.09, "Neural scorer", "#FFFFFF", COLORS["green"], 11, "bold")
-    arrow(ax, 0.50, 0.44, 0.50, 0.37, color=COLORS["gray"])
-    box(ax, 0.37, 0.13, 0.26, 0.09, "kgfm_score + kgfm_rank\nreview priority", COLORS["light_green"], COLORS["green"], 10.5, "bold")
-    arrow(ax, 0.50, 0.28, 0.50, 0.22, color=COLORS["green"])
-    label(ax, 0.5, 0.055, "Scores prioritize human review; they do not automatically assert biological facts.", fs=10.5, weight="bold", color=COLORS["gray"])
+    module_box(ax, 0.38, 0.42, 0.24, 0.10, "Attention fusion", "structural + semantic + numeric", COLORS["slate_bg"], COLORS["muted"], head_fs=9.5, body_fs=7.2)
+    arrow(ax, 0.50, 0.62, 0.50, 0.52, COLORS["blue"])
+    box(ax, 0.40, 0.26, 0.20, 0.08, "Neural scorer", "#FFFFFF", COLORS["green"], 10.5, "bold")
+    arrow(ax, 0.50, 0.42, 0.50, 0.34, COLORS["muted"])
+    box(ax, 0.37, 0.11, 0.26, 0.08, "kgfm_score + kgfm_rank", COLORS["green_bg"], COLORS["green"], 10.5, "bold")
+    arrow(ax, 0.50, 0.26, 0.50, 0.19, COLORS["green"])
+    text(ax, 0.50, 0.055, "Output is a review-priority signal, not an automatic biological assertion.", fs=10.5, weight="bold", color=COLORS["muted"])
     save(fig, "fig3_kgfm_light_architecture.pdf")
 
 
 def figure_training_eval():
     fig, ax = setup()
-    label(ax, 0.5, 0.95, "Training and evaluation design for KGFM-light", fs=17, weight="bold")
-    left = [
-        ("G-TRACE release edges\npositive triples", COLORS["light_blue"], COLORS["blue"]),
-        ("Candidate edges\nunlabeled candidates", COLORS["light_gray"], COLORS["gray"]),
-        ("Rejected archive\nhard negatives", COLORS["light_red"], COLORS["red"]),
-        ("TRRUST + Reactome\npublic KG pretraining", COLORS["light_purple"], COLORS["purple"]),
+    title(ax, "Training and evaluation design for KGFM-light")
+
+    for x, label_value in [(0.18, "Training inputs"), (0.50, "Learning protocol"), (0.82, "Evaluation")]:
+        text(ax, x, 0.84, label_value, fs=12, weight="bold", color=COLORS["ink"])
+
+    sources = [
+        ("G-TRACE release edges", "positive triples", COLORS["blue_bg"], COLORS["blue"]),
+        ("Rejected archive", "hard negatives", COLORS["red_bg"], COLORS["red"]),
+        ("TRRUST + Reactome", "public KG pretraining", COLORS["purple_bg"], COLORS["purple"]),
+        ("Candidate edges", "unlabeled review targets", COLORS["slate_bg"], COLORS["muted"]),
     ]
-    for i, (t, fc, ec) in enumerate(left):
-        y = 0.74 - i * 0.16
-        box(ax, 0.06, y, 0.22, 0.10, t, fc, ec, 9.2, "bold")
-        arrow(ax, 0.28, y + 0.05, 0.39, 0.54, color=ec)
-    box(ax, 0.39, 0.61, 0.22, 0.10, "Pretraining\npositive + negative triples", COLORS["light_purple"], COLORS["purple"], 9.2, "bold")
-    box(ax, 0.39, 0.45, 0.22, 0.10, "Fine-tuning\nconfidence-matched negatives", COLORS["light_green"], COLORS["green"], 9.2, "bold")
-    box(ax, 0.39, 0.29, 0.22, 0.10, "Holdout splits\nentity-holdout\nstrict relation-holdout", COLORS["light_orange"], COLORS["orange"], 9.2, "bold")
-    arrow(ax, 0.50, 0.61, 0.50, 0.55)
-    arrow(ax, 0.50, 0.45, 0.50, 0.39)
-    right = [
-        ("MRR", 0.74),
-        ("Hits@10", 0.62),
-        ("confidence baseline", 0.50),
-        ("raw neural score", 0.38),
-        ("domain-calibrated score", 0.26),
+    for i, (head, body, fc, ec) in enumerate(sources):
+        y = 0.68 - i * 0.13
+        module_box(ax, 0.07, y, 0.22, 0.075, head, body, fc, ec, head_fs=8.0, body_fs=6.7)
+        arrow(ax, 0.29, y + 0.038, 0.40, 0.55, ec, rad=0.06)
+
+    protocol = [
+        ("Public KG pretraining", COLORS["purple_bg"], COLORS["purple"]),
+        ("G-TRACE fine-tuning", COLORS["green_bg"], COLORS["green"]),
+        ("Entity holdout", COLORS["orange_bg"], COLORS["orange"]),
+        ("Strict relation holdout", COLORS["orange_bg"], COLORS["orange"]),
     ]
-    for t, y in right:
-        box(ax, 0.72, y, 0.18, 0.075, t, "#FFFFFF", COLORS["gray"], 9.0, "bold")
-        arrow(ax, 0.61, 0.50, 0.72, y + 0.037, color=COLORS["gray"])
-    box(ax, 0.25, 0.08, 0.50, 0.09, "Prototype result: ordinary test ranking improved;\nstrict relation-holdout is not yet above confidence baseline.", COLORS["light_gray"], COLORS["gray"], 10, "bold")
+    for i, (head, fc, ec) in enumerate(protocol):
+        y = 0.68 - i * 0.13
+        box(ax, 0.39, y, 0.22, 0.075, head, fc, ec, 8.7, "bold")
+        if i:
+            arrow(ax, 0.50, y + 0.105, 0.50, y + 0.075, COLORS["muted"])
+
+    metrics = [
+        ("MRR", "ranking quality"),
+        ("Hits@10", "top-k recovery"),
+        ("Confidence baseline", "evidence-only comparator"),
+        ("Raw neural score", "model posterior"),
+        ("Domain-calibrated score", "review-priority score"),
+    ]
+    for i, (head, body) in enumerate(metrics):
+        y = 0.71 - i * 0.11
+        module_box(ax, 0.72, y, 0.20, 0.065, head, body, "#FFFFFF", COLORS["muted"], head_fs=7.8, body_fs=6.2)
+        arrow(ax, 0.61, 0.52, 0.72, y + 0.033, COLORS["muted"], rad=-0.05)
+
+    box(ax, 0.23, 0.11, 0.54, 0.09, "Prototype interpretation\nordinary test ranking improved; strict relation transfer remains below the confidence baseline", COLORS["slate_bg"], COLORS["muted"], 9.2, "bold")
     save(fig, "figS1_training_evaluation_design.pdf")
 
 
 def figure_outputs():
     fig, ax = setup()
-    label(ax, 0.5, 0.95, "G-TRACE Local Builder outputs", fs=17, weight="bold")
-    box(ax, 0.09, 0.70, 0.25, 0.10, "local_builder/projects/my_project/", COLORS["light_gray"], COLORS["gray"], 10.5, "bold")
-    box(ax, 0.15, 0.50, 0.16, 0.09, "work/\nnormalized inputs\nscoring candidates", "#FFFFFF", COLORS["blue"], 9.2)
-    box(ax, 0.48, 0.70, 0.18, 0.09, "outputs/", COLORS["light_green"], COLORS["green"], 10.5, "bold")
-    arrow(ax, 0.34, 0.75, 0.48, 0.75)
-    arrow(ax, 0.23, 0.70, 0.23, 0.59)
+    title(ax, "G-TRACE Local Builder outputs")
 
-    outs = [
-        (0.42, 0.53, "kgfm_scores.tsv"),
-        (0.62, 0.53, "review_queue.tsv"),
-        (0.32, 0.35, "local_release/\ngene_cell_edges.tsv\ngene_disease_stage_edges.tsv\npathway_gene_edges.tsv\nevidence.tsv"),
-        (0.57, 0.35, "neo4j/\nnodes.tsv\nrelations.tsv"),
-        (0.77, 0.35, "graphml/\nlocal_graph.graphml"),
+    box(ax, 0.06, 0.70, 0.28, 0.10, "local_builder/projects/my_project/", COLORS["slate_bg"], COLORS["muted"], 10.5, "bold")
+    box(ax, 0.12, 0.49, 0.16, 0.10, "work/\nnormalized inputs\nscoring candidates", COLORS["blue_bg"], COLORS["blue"], 8.5, "bold")
+    box(ax, 0.46, 0.70, 0.18, 0.10, "outputs/", COLORS["green_bg"], COLORS["green"], 10.5, "bold")
+    arrow(ax, 0.34, 0.75, 0.46, 0.75)
+    arrow(ax, 0.20, 0.70, 0.20, 0.59)
+
+    outputs = [
+        (0.38, 0.51, "kgfm_scores.tsv\nmodel scores"),
+        (0.58, 0.51, "review_queue.tsv\ncuration queue"),
+        (0.26, 0.29, "local_release/\nlocal KG TSVs"),
+        (0.49, 0.29, "neo4j/\nnodes.tsv\nrelations.tsv"),
+        (0.72, 0.29, "graphml/\nlocal_graph.graphml"),
     ]
-    for x, y, t in outs:
-        box(ax, x, y, 0.17, 0.12 if "\n" in t else 0.08, t, "#FFFFFF", COLORS["green"], 8.5)
-        arrow(ax, 0.57, 0.70, x + 0.085, y + 0.12, color=COLORS["green"])
-    box(ax, 0.22, 0.10, 0.56, 0.09, "Does not modify the public G-TRACE release, web service,\nor private user data outside the project folder.", COLORS["light_orange"], COLORS["orange"], 10, "bold")
+    for x, y, label_value in outputs:
+        box(ax, x, y, 0.17, 0.10, label_value, "#FFFFFF", COLORS["green"], 8.4, "bold")
+        arrow(ax, 0.55, 0.70, x + 0.085, y + 0.10, COLORS["green"], rad=0.05)
+
+    box(ax, 0.20, 0.10, 0.60, 0.09, "Designed for user-controlled local graph construction and audit-ready exports", COLORS["orange_bg"], COLORS["orange"], 10, "bold")
     save(fig, "figS2_local_outputs_structure.pdf")
 
 

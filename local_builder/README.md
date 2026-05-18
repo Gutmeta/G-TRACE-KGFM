@@ -9,9 +9,10 @@ localized gastric cascade lesion knowledge graph construction**. It is not a
 paper-scale reproduction of KGPFN's full 57-benchmark foundation-model setting.
 See `PROTOTYPE_SCOPE.md` for the intended use, current metrics, and limits.
 
-The builder is intentionally isolated from the existing G-TRACE web service.
-It reads the public release graph as a read-only prior and writes all private
-project data under `local_builder/projects/<project>/`.
+The builder is designed as a companion module to the public G-TRACE resource.
+It uses the public schema and prior graph as reference knowledge while allowing
+users to construct G-TRACE-compatible local graph extensions from their own
+data.
 
 ## Quick Start
 
@@ -71,8 +72,11 @@ Optional input table:
 
 ## Privacy and Model Semantics
 
-- The CLI does not use network access.
-- Private data is not copied into public G-TRACE directories.
+- The workflow is designed for user-controlled local execution.
+- User-provided tables are processed in a project workspace selected by the
+  user.
+- The public G-TRACE schema and prior graph are used as reference knowledge for
+  normalization, context construction, and review-priority scoring.
 - KGFM scores are prioritization signals only. They do not convert a candidate
   edge into a biological fact and do not overwrite `confidence_score` or
   `curator_status`.
