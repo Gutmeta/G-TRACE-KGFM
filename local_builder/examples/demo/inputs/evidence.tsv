@@ -1,0 +1,5 @@
+evidence_id	evidence_type	source_kind	source_id	source_name	evidence_sentence	species	disease_stage	cell_context	tissue_context	extraction_method	confidence_score	curator_status	notes
+EV001	literature_candidate	private_report	PRIVATE:REPORT001	Private pathology report	Private local evidence suggests IL6-associated macrophage activation in gastritis tissue.	human	DS01	macrophage	gastric mucosa	private_table_import	0.62	needs_review	demo synthetic private evidence
+EV002	literature_candidate	private_report	PRIVATE:REPORT002	Private immune profiling	Private local evidence suggests CD274-associated suppression of CD8 T cell activity in advanced gastric cancer.	human	DS05	CD8 T cell	tumor microenvironment	private_table_import	0.68	needs_review	demo synthetic private evidence
+EV003	database	private_database	PRIVATE:DB001	Private pathway curation	Private curation links STAT3 to IL6 signaling in gastric inflammatory context.	human	DS01	macrophage	gastric mucosa	private_database_import	0.58	needs_review	demo synthetic private evidence
+

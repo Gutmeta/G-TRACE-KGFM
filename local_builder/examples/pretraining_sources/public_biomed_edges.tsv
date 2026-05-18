@@ -1,0 +1,6 @@
+edge_id	source_type	source_id	source_name	predicate	target_type	target_id	target_name	disease_stage_id	cell_context	confidence_score	evidence_source	source_database	notes
+PBG001	Gene	G003	IL6	promotes_cell_state	Cell	C002	macrophage	DS01	macrophage	0.78	public pathway/cell-state prior	demo_public_biomed	example row; replace with cleaned STRING/Reactome/CellMarker-style edges
+PBG002	Gene	G064	STAT3	promotes	Gene	G003	IL6	DS01	macrophage	0.74	public pathway/cell-state prior	demo_public_biomed	example row
+PBG003	Pathway	P001	IL6/JAK/STAT3 signaling	involved_in	DiseaseStage	DS05	gastric cancer	DS05	neoplastic cell	0.72	public pathway prior	demo_public_biomed	example row
+PBG004	Gene	G035	FOXP3	promotes_cell_state	Cell	C026	regulatory T cell	DS05	regulatory T cell	0.76	public cell-marker prior	demo_public_biomed	example row
+PBG005	Gene	G100	AKT1	promotes	Gene	G064	STAT3	DS05	neoplastic cell	0.73	public PPI/pathway prior	demo_public_biomed	example row

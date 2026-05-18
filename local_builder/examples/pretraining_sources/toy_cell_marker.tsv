@@ -1,0 +1,3 @@
+gene_symbol	cell_id	cell_name	marker_score	marker_type	tissue	source_database	notes
+FOXP3	C026	regulatory T cell	0.88	marker	gastric mucosa	CellMarker	toy marker row
+EPCAM	C001	epithelial cell	0.86	high	gastric mucosa	PanglaoDB	toy marker row

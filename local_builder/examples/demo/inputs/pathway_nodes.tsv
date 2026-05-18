@@ -1,0 +1,4 @@
+pathway_id	pathway_name	source	external_id	aliases	mapping_status
+P001	NF-kappa B signaling	local_demo	DEMO:NFkB	NF-kB pathway	needs_review
+P002	JAK-STAT signaling	local_demo	DEMO:JAKSTAT	STAT signaling	needs_review
+

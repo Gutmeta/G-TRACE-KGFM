@@ -1,0 +1,3 @@
+gene_symbol	disease_id	disease_name	association_score	association_type	datasource	source_database	notes
+IL6	DS05	gastric cancer	0.74	associated	literature	Open Targets	toy disease association
+STAT3	DS05	gastric cancer	0.69	upregulated	expression	CTD	toy disease association

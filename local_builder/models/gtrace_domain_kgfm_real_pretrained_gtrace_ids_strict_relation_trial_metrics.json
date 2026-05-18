@@ -1,0 +1,25 @@
+{
+  "batch_size": 512,
+  "context_cache": "",
+  "epochs": 3,
+  "final_loss": 0.6373669568981443,
+  "hidden_dim": 64,
+  "init_checkpoint": "/mnt/sda/xukejin/G-TRACE/local_builder/models/gtrace_domain_kgfm_real_pretrained_gtrace_ids_trial.pt",
+  "learning_rate": 0.001,
+  "loaded_init_tensors": 25,
+  "local_limit": 16,
+  "loss_type": "hybrid",
+  "model_version": "gtrace-domain-kgfm-v0.3",
+  "neg_context": 16,
+  "pos_context": 8,
+  "ranking_margin": 1.0,
+  "relation_dropout": 0.2,
+  "train_file": "relation_holdout_train.tsv",
+  "valid_file": "valid.tsv",
+  "validation": {
+    "auc_like_accuracy": 0.8060263653483992,
+    "hits_at_10": 0.25742574257425743,
+    "mrr": 0.11382275636967053,
+    "rows": 1593
+  }
+}

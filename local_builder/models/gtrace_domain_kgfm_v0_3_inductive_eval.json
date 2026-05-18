@@ -1,0 +1,75 @@
+{
+  "domain_transfer_target": {
+    "entity_holdout": "raw neural should exceed confidence_baseline; domain_calibrated remains baseline guarded",
+    "relation_holdout": "domain_calibrated should be at least confidence_baseline under strict relation holdout"
+  },
+  "model_version": "gtrace-domain-kgfm-v0.3",
+  "relation_holdout_is_strict": false,
+  "splits": {
+    "entity_holdout": {
+      "confidence_baseline": {
+        "auc_like_accuracy": 0.5145973692653192,
+        "hits_at_10": 0.1532934131736527,
+        "mrr": 0.06699736360877284,
+        "rows": 3117
+      },
+      "domain_calibrated": {
+        "auc_like_accuracy": 0.5145973692653192,
+        "hits_at_10": 0.1532934131736527,
+        "mrr": 0.06699736360877284,
+        "rows": 3117
+      },
+      "neural": {
+        "auc_like_accuracy": 0.8540263073468078,
+        "hits_at_10": 0.16407185628742516,
+        "mrr": 0.07432565457722788,
+        "rows": 3117
+      }
+    },
+    "relation_holdout": {
+      "confidence_baseline": {
+        "auc_like_accuracy": 0.5370145631067961,
+        "hits_at_10": 0.0684931506849315,
+        "mrr": 0.03233020536700124,
+        "rows": 1648
+      },
+      "domain_calibrated": {
+        "auc_like_accuracy": 0.5370145631067961,
+        "hits_at_10": 0.0684931506849315,
+        "mrr": 0.03233020536700124,
+        "rows": 1648
+      },
+      "neural": {
+        "auc_like_accuracy": 0.8325242718446602,
+        "hits_at_10": 0.06164383561643835,
+        "mrr": 0.029651400435854656,
+        "rows": 1648
+      }
+    },
+    "test": {
+      "confidence_baseline": {
+        "auc_like_accuracy": 0.5342121782799749,
+        "hits_at_10": 0.1670428893905192,
+        "mrr": 0.07356132726049401,
+        "rows": 1593
+      },
+      "domain_calibrated": {
+        "auc_like_accuracy": 0.5342121782799749,
+        "hits_at_10": 0.1670428893905192,
+        "mrr": 0.07356132726049401,
+        "rows": 1593
+      },
+      "neural": {
+        "auc_like_accuracy": 0.815442561205273,
+        "hits_at_10": 0.2505643340857788,
+        "mrr": 0.11684693744742314,
+        "rows": 1593
+      }
+    }
+  },
+  "train_file": "train.tsv",
+  "transfer_gate_passed": {
+    "entity_holdout": true,
+    "relation_holdout": true
+  }
+}

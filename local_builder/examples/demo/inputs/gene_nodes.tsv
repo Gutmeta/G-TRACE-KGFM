@@ -1,0 +1,7 @@
+gene_id	hgnc_symbol	gene_name	gene_type	aliases	confidence_score	curator_status	mapping_status
+G003	IL6	interleukin 6	cytokine	IL-6|BSF2	0.85	reviewed	hgnc_approved_symbol
+G035	CD274	CD274 molecule	immune_checkpoint	PD-L1|B7-H1	0.85	reviewed	hgnc_approved_symbol
+G004	CXCL8	C-X-C motif chemokine ligand 8	chemokine	IL8|IL-8	0.85	reviewed	hgnc_approved_symbol
+G013	FAP	fibroblast activation protein alpha	marker	FAPalpha	0.85	reviewed	hgnc_approved_symbol
+G064	STAT3	signal transducer and activator of transcription 3	transcription_factor	APRF	0.85	reviewed	hgnc_approved_symbol
+

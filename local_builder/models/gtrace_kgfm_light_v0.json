@@ -1,0 +1,26 @@
+{
+  "model_version": "gtrace-kgfm-light-v0.1",
+  "model_family": "kgpfn_inspired_explainable_scorer",
+  "frozen_at": "2026-05-16",
+  "relation_vocabulary": "models/relation_vocabulary.tsv",
+  "description": "Deterministic single-machine scorer that approximates KGPFN-style global relation context, local k-hop graph context, relation graph interactions, and evidence strength.",
+  "weights": {
+    "evidence_confidence": 0.22,
+    "evidence_count": 0.10,
+    "global_relation_support": 0.18,
+    "stage_context_support": 0.10,
+    "local_source_relation_support": 0.12,
+    "local_target_relation_support": 0.08,
+    "local_neighborhood_overlap": 0.10,
+    "relation_graph_support": 0.10
+  },
+  "defaults": {
+    "unknown_confidence": 0.35,
+    "max_evidence_count": 10,
+    "max_relation_support": 100
+  },
+  "review_priority": {
+    "P1_model_high_priority": 0.75,
+    "P2_model_moderate_priority": 0.55
+  }
+}

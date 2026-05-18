@@ -1,0 +1,5 @@
+candidate_id	source_type	source_id	source_name	predicate	target_type	target_id	target_name	disease_stage_id	disease_stage	cell_context	tissue_context	evidence_ids	evidence_type	evidence_source	direction	species	confidence_score	curator_status	relation_table	normalization_notes
+CAND001	Gene	G003	IL6	promotes_cell_state	Cell	C002	macrophage	DS01	Gastritis / atrophic gastritis	macrophage	gastric mucosa	EV001	literature_candidate	PRIVATE:REPORT001	directed	human	0.62	needs_review	gene_cell_edges.tsv	
+CAND002	Gene	G035	CD274	inhibits_cell_state	Cell	C018	CD8 T cell	DS05	Advanced gastric cancer	CD8 T cell	tumor microenvironment	EV002	literature_candidate	PRIVATE:REPORT002	directed	human	0.68	needs_review	gene_cell_edges.tsv	
+CAND003	Gene	G064	STAT3	promotes	Gene	G003	IL6	DS01	Gastritis / atrophic gastritis	macrophage	gastric mucosa	EV003	database	PRIVATE:DB001	directed	human	0.58	needs_review	gene_gene_edges.tsv	
+

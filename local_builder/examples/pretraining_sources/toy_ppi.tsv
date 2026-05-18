@@ -1,0 +1,3 @@
+gene_a_id	gene_a_symbol	gene_b_id	gene_b_symbol	combined_score	evidence	source_database	notes
+G003	IL6	G064	STAT3	850	textmining|experiments	STRING	toy cleaned PPI row
+G004	TNF	G003	IL6	620	physical_association	BioGRID	toy cleaned PPI row

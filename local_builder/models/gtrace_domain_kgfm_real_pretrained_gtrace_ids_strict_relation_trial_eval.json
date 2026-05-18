@@ -1,0 +1,83 @@
+{
+  "baseline_guard_gate_passed": {
+    "entity_holdout": true,
+    "relation_holdout": true
+  },
+  "domain_transfer_target": {
+    "entity_holdout": "raw neural should exceed confidence_baseline; domain_calibrated remains baseline guarded",
+    "relation_holdout": "strict raw neural should exceed confidence_baseline; domain_calibrated remains baseline guarded"
+  },
+  "model_version": "gtrace-domain-kgfm-v0.3",
+  "raw_transfer_gate_passed": {
+    "entity_holdout": false,
+    "relation_holdout": false
+  },
+  "relation_holdout_is_strict": true,
+  "splits": {
+    "entity_holdout": {
+      "confidence_baseline": {
+        "auc_like_accuracy": 0.5145973692653192,
+        "hits_at_10": 0.1532934131736527,
+        "mrr": 0.06699736360877284,
+        "rows": 3117
+      },
+      "domain_calibrated": {
+        "auc_like_accuracy": 0.5145973692653192,
+        "hits_at_10": 0.1532934131736527,
+        "mrr": 0.06699736360877284,
+        "rows": 3117
+      },
+      "neural": {
+        "auc_like_accuracy": 0.7975617581007379,
+        "hits_at_10": 0.15449101796407186,
+        "mrr": 0.06549453531679172,
+        "rows": 3117
+      }
+    },
+    "relation_holdout": {
+      "confidence_baseline": {
+        "auc_like_accuracy": 0.5370145631067961,
+        "hits_at_10": 0.0684931506849315,
+        "mrr": 0.03233020536700124,
+        "rows": 1648
+      },
+      "domain_calibrated": {
+        "auc_like_accuracy": 0.5370145631067961,
+        "hits_at_10": 0.0684931506849315,
+        "mrr": 0.03233020536700124,
+        "rows": 1648
+      },
+      "neural": {
+        "auc_like_accuracy": 0.7827669902912622,
+        "hits_at_10": 0.05251141552511415,
+        "mrr": 0.026736818599288885,
+        "rows": 1648
+      }
+    },
+    "test": {
+      "confidence_baseline": {
+        "auc_like_accuracy": 0.5342121782799749,
+        "hits_at_10": 0.1670428893905192,
+        "mrr": 0.07356132726049401,
+        "rows": 1593
+      },
+      "domain_calibrated": {
+        "auc_like_accuracy": 0.5342121782799749,
+        "hits_at_10": 0.1670428893905192,
+        "mrr": 0.07356132726049401,
+        "rows": 1593
+      },
+      "neural": {
+        "auc_like_accuracy": 0.7878217200251099,
+        "hits_at_10": 0.25733634311512416,
+        "mrr": 0.11047001452938252,
+        "rows": 1593
+      }
+    }
+  },
+  "train_file": "relation_holdout_train.tsv",
+  "transfer_gate_passed": {
+    "entity_holdout": false,
+    "relation_holdout": false
+  }
+}

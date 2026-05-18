@@ -1,0 +1,3 @@
+gene_symbol	cell_name	marker_score	source_database	evidence_source	notes
+EPCAM	malignant epithelial cell	0.91	demo_cell_marker	public marker source	example cleaned CellMarker/PanglaoDB-style row
+COL1A1	fibroblast	0.88	demo_cell_marker	public marker source	example cleaned CellMarker/PanglaoDB-style row

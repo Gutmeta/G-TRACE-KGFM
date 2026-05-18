@@ -1,0 +1,411 @@
+{
+  "schema_version": "gtrace-public-kg-mapping-v0.1",
+  "offline_only": true,
+  "standard_output_fields": [
+    "edge_id",
+    "source_type",
+    "source_id",
+    "source_name",
+    "predicate",
+    "target_type",
+    "target_id",
+    "target_name",
+    "disease_stage_id",
+    "cell_context",
+    "confidence_score",
+    "evidence_source",
+    "source_database",
+    "notes"
+  ],
+  "license_notice": "Download, clean, and use each public KG only under its own license. This config is only a field-mapping aid and does not redistribute source database records.",
+  "schemas": {
+    "ppi": {
+      "description": "Protein or gene interaction rows mapped as Gene-Gene edges.",
+      "recommended_databases": [
+        "STRING",
+        "BioGRID"
+      ],
+      "cleaning_notes": [
+        "Keep one species at a time, normally human for gastric lesion work.",
+        "Normalize protein identifiers to gene identifiers or stable gene symbols before mapping.",
+        "Retain source confidence, evidence channel, and publication identifiers when available."
+      ],
+      "edge_id_prefix": "PPI",
+      "confidence_score_scale": 1000.0,
+      "field_map": {
+        "source_id": [
+          "gene_a_id",
+          "protein1_id",
+          "source_gene_id",
+          "gene_a_symbol",
+          "protein1"
+        ],
+        "source_name": [
+          "gene_a_symbol",
+          "protein1_symbol",
+          "source_gene_symbol",
+          "gene_a_id"
+        ],
+        "target_id": [
+          "gene_b_id",
+          "protein2_id",
+          "target_gene_id",
+          "gene_b_symbol",
+          "protein2"
+        ],
+        "target_name": [
+          "gene_b_symbol",
+          "protein2_symbol",
+          "target_gene_symbol",
+          "gene_b_id"
+        ],
+        "confidence_score": [
+          "confidence_score",
+          "combined_score",
+          "score"
+        ],
+        "evidence_source": [
+          "evidence_source",
+          "evidence",
+          "experimental_system",
+          "publication_ids"
+        ],
+        "source_database": [
+          "source_database",
+          "database"
+        ],
+        "notes": [
+          "notes",
+          "interaction_type",
+          "publication_ids"
+        ]
+      },
+      "defaults": {
+        "source_type": "Gene",
+        "predicate": "interacts_with",
+        "target_type": "Gene",
+        "confidence_score": "0.70",
+        "evidence_source": "public PPI source"
+      }
+    },
+    "pathway_gene": {
+      "description": "Pathway membership rows mapped as Pathway-Gene edges.",
+      "recommended_databases": [
+        "Reactome",
+        "MSigDB"
+      ],
+      "cleaning_notes": [
+        "Collapse pathway membership files to one pathway-gene pair per row.",
+        "Prefer stable pathway IDs such as Reactome IDs or MSigDB collection IDs.",
+        "Keep pathway collection names in notes when multiple collections are merged."
+      ],
+      "edge_id_prefix": "PWG",
+      "field_map": {
+        "source_id": [
+          "pathway_id",
+          "source_pathway_id",
+          "term_id"
+        ],
+        "source_name": [
+          "pathway_name",
+          "source_pathway_name",
+          "term_name",
+          "pathway_id"
+        ],
+        "target_id": [
+          "gene_id",
+          "target_gene_id",
+          "gene_symbol"
+        ],
+        "target_name": [
+          "gene_symbol",
+          "target_gene_symbol",
+          "gene_name",
+          "gene_id"
+        ],
+        "confidence_score": [
+          "confidence_score",
+          "score"
+        ],
+        "evidence_source": [
+          "evidence_source",
+          "evidence_code",
+          "publication_ids"
+        ],
+        "source_database": [
+          "source_database",
+          "database"
+        ],
+        "notes": [
+          "notes",
+          "collection",
+          "species"
+        ]
+      },
+      "defaults": {
+        "source_type": "Pathway",
+        "predicate": "involves_gene",
+        "target_type": "Gene",
+        "confidence_score": "0.70",
+        "evidence_source": "public pathway membership source"
+      }
+    },
+    "tf_target": {
+      "description": "Transcription-factor target rows mapped as Gene-Gene regulatory edges.",
+      "recommended_databases": [
+        "DoRothEA",
+        "TRRUST"
+      ],
+      "cleaning_notes": [
+        "Use TF symbols or gene IDs as source identifiers and target gene identifiers as targets.",
+        "Map activation/repression mode only when the source explicitly provides it.",
+        "Keep confidence class, evidence sentence, or PubMed IDs for provenance."
+      ],
+      "edge_id_prefix": "TFT",
+      "field_map": {
+        "source_id": [
+          "tf_id",
+          "tf_gene_id",
+          "source_gene_id",
+          "tf_symbol"
+        ],
+        "source_name": [
+          "tf_symbol",
+          "tf_name",
+          "source_gene_symbol",
+          "tf_id"
+        ],
+        "target_id": [
+          "target_gene_id",
+          "target_id",
+          "target_gene_symbol"
+        ],
+        "target_name": [
+          "target_gene_symbol",
+          "target_symbol",
+          "target_name",
+          "target_gene_id"
+        ],
+        "confidence_score": [
+          "confidence_score",
+          "score",
+          "mor_confidence"
+        ],
+        "evidence_source": [
+          "evidence_source",
+          "evidence",
+          "publication_ids",
+          "reference"
+        ],
+        "source_database": [
+          "source_database",
+          "database"
+        ],
+        "notes": [
+          "notes",
+          "confidence_level",
+          "mode_of_regulation"
+        ]
+      },
+      "predicate_map": {
+        "field": [
+          "mode_of_regulation",
+          "effect",
+          "mor",
+          "regulation"
+        ],
+        "default": "transcriptionally_regulates",
+        "values": {
+          "activation": "promotes",
+          "activates": "promotes",
+          "positive": "promotes",
+          "up": "promotes",
+          "repression": "inhibits",
+          "represses": "inhibits",
+          "negative": "inhibits",
+          "down": "inhibits"
+        }
+      },
+      "defaults": {
+        "source_type": "Gene",
+        "predicate": "transcriptionally_regulates",
+        "target_type": "Gene",
+        "confidence_score": "0.70",
+        "evidence_source": "public TF-target source"
+      }
+    },
+    "disease_gene": {
+      "description": "Disease-gene association rows mapped as Gene-DiseaseStage edges.",
+      "recommended_databases": [
+        "Open Targets",
+        "CTD",
+        "DisGeNET"
+      ],
+      "cleaning_notes": [
+        "Normalize disease labels to local G-TRACE disease-stage IDs when possible.",
+        "External disease IDs can still be used for pretraining, but keep the original disease name.",
+        "Do not turn associations into causal predicates unless the source explicitly supports direction."
+      ],
+      "edge_id_prefix": "DGA",
+      "field_map": {
+        "source_id": [
+          "gene_id",
+          "source_gene_id",
+          "gene_symbol"
+        ],
+        "source_name": [
+          "gene_symbol",
+          "gene_name",
+          "source_gene_symbol",
+          "gene_id"
+        ],
+        "target_id": [
+          "disease_stage_id",
+          "disease_id",
+          "target_disease_id"
+        ],
+        "target_name": [
+          "disease_name",
+          "disease_stage_name",
+          "target_disease_name",
+          "disease_id"
+        ],
+        "disease_stage_id": [
+          "disease_stage_id",
+          "disease_id"
+        ],
+        "confidence_score": [
+          "confidence_score",
+          "association_score",
+          "score"
+        ],
+        "evidence_source": [
+          "evidence_source",
+          "evidence",
+          "publication_ids",
+          "datasource"
+        ],
+        "source_database": [
+          "source_database",
+          "database"
+        ],
+        "notes": [
+          "notes",
+          "association_type",
+          "datasource"
+        ]
+      },
+      "predicate_map": {
+        "field": [
+          "association_type",
+          "direction",
+          "predicate"
+        ],
+        "default": "associated_with",
+        "values": {
+          "associated": "associated_with",
+          "association": "associated_with",
+          "risk": "associated_with",
+          "upregulated": "upregulated_in",
+          "overexpressed": "upregulated_in",
+          "downregulated": "downregulated_in",
+          "underexpressed": "downregulated_in",
+          "enriched": "enriched_in"
+        }
+      },
+      "defaults": {
+        "source_type": "Gene",
+        "predicate": "associated_with",
+        "target_type": "DiseaseStage",
+        "confidence_score": "0.70",
+        "evidence_source": "public disease-gene source"
+      }
+    },
+    "cell_marker": {
+      "description": "Cell marker rows mapped as Gene-Cell edges.",
+      "recommended_databases": [
+        "CellMarker",
+        "PanglaoDB"
+      ],
+      "cleaning_notes": [
+        "Keep one marker-gene to cell-type row after source-specific filtering.",
+        "Normalize cell names to the local cell vocabulary when possible.",
+        "Retain tissue, organ, species, or marker rank in notes for curation."
+      ],
+      "edge_id_prefix": "CMK",
+      "field_map": {
+        "source_id": [
+          "gene_id",
+          "marker_gene_id",
+          "gene_symbol"
+        ],
+        "source_name": [
+          "gene_symbol",
+          "marker_symbol",
+          "gene_name",
+          "gene_id"
+        ],
+        "target_id": [
+          "cell_id",
+          "cell_type_id",
+          "cell_name"
+        ],
+        "target_name": [
+          "cell_name",
+          "cell_type",
+          "target_cell_name",
+          "cell_id"
+        ],
+        "cell_context": [
+          "cell_context",
+          "cell_name",
+          "cell_type",
+          "tissue"
+        ],
+        "confidence_score": [
+          "confidence_score",
+          "marker_score",
+          "score"
+        ],
+        "evidence_source": [
+          "evidence_source",
+          "evidence",
+          "publication_ids"
+        ],
+        "source_database": [
+          "source_database",
+          "database"
+        ],
+        "notes": [
+          "notes",
+          "tissue",
+          "organ",
+          "species"
+        ]
+      },
+      "predicate_map": {
+        "field": [
+          "marker_type",
+          "expression_direction",
+          "predicate"
+        ],
+        "default": "marker_of",
+        "values": {
+          "marker": "marker_of",
+          "positive": "marker_of",
+          "high": "highly_expressed_in",
+          "highly_expressed": "highly_expressed_in",
+          "low": "lowly_expressed_in",
+          "lowly_expressed": "lowly_expressed_in"
+        }
+      },
+      "defaults": {
+        "source_type": "Gene",
+        "predicate": "marker_of",
+        "target_type": "Cell",
+        "confidence_score": "0.70",
+        "evidence_source": "public cell-marker source"
+      }
+    }
+  }
+}

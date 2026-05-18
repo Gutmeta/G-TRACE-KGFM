@@ -1,0 +1,6 @@
+cell_id	cell_name	cell_category	cell_ontology_id	synonyms	marker_genes	confidence_score	curator_status	mapping_status
+C002	macrophage	immune	CL:0000235	mononuclear phagocyte	IL1B|TNF|IL6	0.85	reviewed	ontology_mapped
+C018	CD8 T cell	immune	CL:0000625	cytotoxic T cell	CD8A|GZMB	0.85	reviewed	ontology_mapped
+C024	CAF	stromal	custom:GTRACE_CAF	cancer-associated fibroblast	FAP|COL1A1	0.85	reviewed	custom_extension
+C001	epithelial cell	epithelial	CL:0000066	gastric epithelial cell	EPCAM|KRT19	0.85	reviewed	ontology_mapped
+

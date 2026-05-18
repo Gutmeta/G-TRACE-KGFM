@@ -1,0 +1,24 @@
+{
+  "schema_version": "gtrace-local-builder-v0.1",
+  "model_path": "models/gtrace_kgfm_light_v0.json",
+  "local_context_hops": 3,
+  "global_context": {
+    "positive_limit": 20,
+    "negative_limit": 60
+  },
+  "score_thresholds": {
+    "p1_review": 0.75,
+    "p2_review": 0.55,
+    "export_min_score": 0.0
+  },
+  "edge_tables": {
+    "Gene|Gene": "gene_gene_edges.tsv",
+    "Gene|Cell": "gene_cell_edges.tsv",
+    "Cell|Cell": "cell_cell_edges.tsv",
+    "Gene|DiseaseStage": "gene_disease_stage_edges.tsv",
+    "Cell|DiseaseStage": "cell_disease_stage_edges.tsv",
+    "Pathway|Gene": "pathway_gene_edges.tsv",
+    "Pathway|DiseaseStage": "pathway_stage_edges.tsv"
+  }
+}
+

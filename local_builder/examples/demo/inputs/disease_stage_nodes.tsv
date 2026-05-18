@@ -1,0 +1,5 @@
+disease_stage_id	preferred_name	english_name	synonyms	stage_order	mapping_status	curator_status
+DS00	gastric cascade lesion	Gastric cascade lesion	Correa cascade	0	custom_extension	needs_review
+DS01	gastritis / atrophic gastritis	Gastritis / atrophic gastritis	chronic gastritis|atrophic gastritis	1	external_ids_pending	needs_review
+DS05	advanced gastric cancer	Advanced gastric cancer	gastric adenocarcinoma|advanced gastric cancer	5	external_ids_pending	needs_review
+
