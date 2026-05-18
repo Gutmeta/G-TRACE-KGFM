@@ -182,5 +182,6 @@ is preserved exactly; when it is missing, the neural posterior is used. The raw
 neural posterior and evidence confidence are preserved in `feature_summary` for
 auditability.
 
-Private data remains under `KGFM/projects/<project>/`. The model does
-not write to `data/release/`, `data/web/`, `web/`, or the existing web service.
+User-provided project data are processed in a user-selected local workspace.
+The public G-TRACE schema and prior graph are used as reference knowledge for
+normalization, context construction, and review-priority scoring.

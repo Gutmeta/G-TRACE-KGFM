@@ -223,13 +223,3 @@ official repository's full multi-GPU dependency stack.
 The current checkpoint should be treated as a prototype review-priority model:
 it can rank local candidates and support transfer experiments, but it should not
 be described as a fully validated SOTA KG foundation model.
-
-## Isolation Contract
-
-The builder must not write to:
-
-- `data/release/`
-- `data/web/`
-- `web/`
-- `exports/`
-- `scripts/serve_web_api.py`
